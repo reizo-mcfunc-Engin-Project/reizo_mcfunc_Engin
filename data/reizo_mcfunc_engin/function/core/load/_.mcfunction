@@ -11,7 +11,7 @@
     function p_motion:system/load
 
 # スコア作成
-scoreboard objectives add reizo_mcfunc_Engin._ dummy
+scoreboard objectives add reizo_mcfunc_Engin.Global dummy
 scoreboard objectives add reizo_mcfunc_Engin.Temp dummy
 scoreboard objectives add reizo_mcfunc_Engin.ScoreID dummy "スコアID Int型"
 scoreboard objectives add reizo_mcfunc_Engin.using_Item dummy "アイテムを使用している。 Int型"

@@ -9,9 +9,9 @@ function reizo_mcfunc_engin:core/tick/player/get_data/_
 
 # IDを持っていない奴にIDを与える
 execute \
-if score $PlayerCount reizo_mcfunc_Engin._ matches 1.. \
-unless score @s reizo_mcfunc_Engin.ScoreID matches -2147483648..2147483647 run \
-function reizo_mcfunc_engin:api/id/allocate
+    if score $PlayerCount reizo_mcfunc_Engin.Global matches 1.. \
+    unless score @s reizo_mcfunc_Engin.ScoreID matches -2147483648..2147483647 run \
+    function reizo_mcfunc_engin:api/id/allocate
 
 #> アイテムを使用しているかどうか確認
     # リセット
