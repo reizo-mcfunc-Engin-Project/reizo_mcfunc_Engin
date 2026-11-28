@@ -38,11 +38,11 @@ data modify storage reizo_mcfunc_engin:item Registry.Slot.Top set from storage r
     return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/hotbar
 
 # どれにも当てはまらなかったのなら数字なのでそのまま追加
-    data modify entity @s Item.components."minecraft:custom_data".Item.Registry.Slot append value {Value:null}
-    execute store result entity @s Item.components."minecraft:custom_data".Item.Registry.Slot[-1].Value byte 1 run data get storage reizo_mcfunc_engin:item Registry.Slot.Top
+    data modify storage reizo_mcfunc_engin:item Registry.Slot.data append value {Value:null}
+    execute store result storage reizo_mcfunc_engin:item Registry.Slot.data[-1].Value byte 1 run data get storage reizo_mcfunc_engin:item Registry.Slot.Top
 
 # TargetTypeを確定させる。
-data modify entity @s Item.components."minecraft:custom_data".Item.Registry.TargetType set value "Inventory"
+data modify storage reizo_mcfunc_engin:item Registry.TargetType set value "Inventory"
 
 # 再帰汎用処理
 function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/rec

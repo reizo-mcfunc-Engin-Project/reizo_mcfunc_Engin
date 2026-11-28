@@ -8,11 +8,12 @@
 data modify storage reizo_mcfunc_engin:item Inventory.Top set from storage reizo_mcfunc_engin:item Inventory.foreach[0]
 
 # Slotチェック
-function reizo_mcfunc_engin:asset/item/.manager/tick/run/inventory/slot/check.m with storage reizo_mcfunc_engin:item Inventory.Top
+function reizo_mcfunc_engin:asset/item/.manager/tick/run/inventory/slot/check
 
 # お掃除
-data remove storage reizo_mcfunc_engin:item Inventory.foreach[0]
-data remove storage reizo_mcfunc_engin:item Inventory.Top
+    data remove storage reizo_mcfunc_engin:item Inventory.foreach[0]
+    data remove storage reizo_mcfunc_engin:item Inventory.Top
+    data remove storage reizo_mcfunc_engin:item Check
 
 # 先頭が残るなら再帰
 execute \
