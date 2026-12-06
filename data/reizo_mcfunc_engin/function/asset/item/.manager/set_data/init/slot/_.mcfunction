@@ -4,45 +4,13 @@
 #
 # @within function reizo_mcfunc_engin:asset/item/.manager/set_data/init/_
 
-# 先頭をもらう。
-data modify storage reizo_mcfunc_engin:item Registry.Slot.Top set from storage reizo_mcfunc_engin:item Register.Slot[0]
+# 再帰で追加
+function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/foreach
 
-# コンバート
-    # 右手
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"mainhand"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/mainhand
-    # 左手
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"offhand"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/equipment/offhand
-    # 頭
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"head"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/equipment/head
-    # 胸
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"chest"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/equipment/chest
-    # 脚
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"legs"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/equipment/legs
-    # 足
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"feet"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/equipment/feet
-    # ホットバー
-    execute \
-    if data storage reizo_mcfunc_engin:item Registry.Slot{Top:"hotbar"} run \
-    return run function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/hotbar
+# 実行できるスロットの量を保存
+execute store result entity @s Item.components."minecraft:custom_data".Item.Registry.SlotLen int 1 run data get storage reizo_mcfunc_engin:item Registry.Slot.data
 
-# どれにも当てはまらなかったのなら数字なのでそのまま追加
-    data modify storage reizo_mcfunc_engin:item Registry.Slot.data append value {Value:null}
-    execute store result storage reizo_mcfunc_engin:item Registry.Slot.data[-1].Value byte 1 run data get storage reizo_mcfunc_engin:item Registry.Slot.Top
-
-# TargetTypeを確定させる。
+# NotHoldが有効ならInventoryもターゲットにされる。
+execute \
+if data storage reizo_mcfunc_engin:item Register{NotHold:1b} run \
 data modify storage reizo_mcfunc_engin:item Registry.TargetType set value "Inventory"
-
-# 再帰汎用処理
-function reizo_mcfunc_engin:asset/item/.manager/set_data/init/slot/rec
